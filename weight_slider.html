@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATS Weight Configurator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    p { color: #666; margin-bottom: 24px; }
+    .factor { margin-bottom: 20px; }
+    label { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 4px; }
+    input[type=range] { width: 100%; cursor: pointer; }
+    .value { font-variant-numeric: tabular-nums; color: #333; }
+    .sum { margin-top: 24px; padding: 12px; border-radius: 8px; background: #f5f5f5; text-align: center; font-weight: 600; }
+    .sum.ok { background: #e6f4ea; color: #137333; }
+    .sum.bad { background: #fce8e8; color: #c5221f; }
+    button { margin-top: 20px; width: 100%; padding: 12px; font-size: 1rem; border: none; border-radius: 8px; background: #1a73e8; color: white; cursor: pointer; }
+    button:hover { background: #1557b0; }
+    pre { background: #f5f5f5; padding: 12px; border-radius: 8px; overflow-x: auto; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>ATS Scoring Weights</h1>
+  <p>Drag sliders to adjust how much each factor contributes to the final score. Total must equal 100%.</p>
+
+  <div id="factors"></div>
+
+  <div id="sumBox" class="sum bad">Total: 0%</div>
+
+  <button onclick="exportConfig()">Export ats_weights.json</button>
+  <pre id="output"></pre>
+
+  <script>
+    const factors = [
+      { key: "skill_match", label: "Skill Match", value: 25 },
+      { key: "experience_relevance", label: "Experience Relevance", value: 25 },
+      { key: "screener_pass_rate", label: "Screener Pass Rate", value: 15 },
+      { key: "seniority_alignment", label: "Seniority Alignment", value: 15 },
+      { key: "project_impact", label: "Project / Impact Depth", value: 10 },
+      { key: "culture_fit", label: "Culture / Growth Fit", value: 10 },
+    ];
+
+    const container = document.getElementById("factors");
+
+    function render() {
+      container.innerHTML = "";
+      factors.forEach((f, i) => {
+        const div = document.createElement("div");
+        div.className = "factor";
+        div.innerHTML = `
+          <label>
+            <span>${f.label}</span>
+            <span class="value" id="val-${i}">${f.value}%</span>
+          </label>
+          <input type="range" min="0" max="100" value="${f.value}"
+            oninput="update(${i}, this.value)">
+        `;
+        container.appendChild(div);
+      });
+      updateSum();
+    }
+
+    function update(idx, val) {
+      factors[idx].value = parseInt(val, 10);
+      document.getElementById(`val-${idx}`).textContent = val + "%";
+      updateSum();
+    }
+
+    function updateSum() {
+      const total = factors.reduce((s, f) => s + f.value, 0);
+      const box = document.getElementById("sumBox");
+      box.textContent = `Total: ${total}%`;
+      box.className = "sum " + (total === 100 ? "ok" : "bad");
+    }
+
+    function exportConfig() {
+      const total = factors.reduce((s, f) => s + f.value, 0);
+      if (total !== 100) {
+        alert("Weights must sum to 100%. Current: " + total + "%");
+        return;
+      }
+      const config = {};
+      factors.forEach(f => config[f.key] = f.value);
+      const json = JSON.stringify(config, null, 2);
+      document.getElementById("output").textContent = json;
+
+      const blob = new Blob([json], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ats_weights.json";
+      a.click();
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "required_skills": [
+    "Node.js",
+    "MongoDB",
+    "Redis",
+    "AWS",
+    "GCP",
+    "REST API",
+    "Distributed Systems",
+    "Microservices",
+    "Backend",
+    "JavaScript",
+    "TypeScript"
+  ],
+  "preferred_skills": [
+    "AI",
+    "Machine Learning",
+    "Vertex AI",
+    "Veo",
+    "Queue Systems",
+    "Cloud Cost Optimization",
+    "Media Processing",
+    "Aggregation Pipelines",
+    "Docker",
+    "Kubernetes",
+    "Kafka",
+    "Event Driven Architecture"
+  ],
+  "required_years": 6,
+  "seniority": "Senior",
+  "domain_keywords": [
+    "backend",
+    "api",
+    "distributed",
+    "microservices",
+    "node",
+    "express",
+    "mongodb",
+    "redis",
+    "aws",
+    "gcp",
+    "cloud",
+    "scale",
+    "architecture",
+    "performance",
+    "optimization"
+  ],
+  "knockouts": [
+    {
+      "field": "screener_onsite",
+      "question_contains": "onsite",
+      "must_equal": "Yes",
+      "type": "hard"
+    },
+    {
+      "field": "screener_nodejs",
+      "question_contains": "Node.js",
+      "min_numeric": 1,
+      "type": "hard"
+    },
+    {
+      "field": "total_years",
+      "min_value": 4,
+      "type": "soft"
+    },
+    {
+      "field": "ctc_max",
+      "max_value": 75,
+      "type": "soft"
+    }
+  ],
+  "screeners": [
+    {
+      "question_contains": "onsite",
+      "type": "knockout",
+      "weight": 1.0
+    },
+    {
+      "question_contains": "Node.js",
+      "type": "critical",
+      "weight": 0.3
+    },
+    {
+      "question_contains": "Distributed Systems",
+      "type": "weighted",
+      "weight": 0.2
+    },
+    {
+      "question_contains": "Google Cloud Platform",
+      "type": "weighted",
+      "weight": 0.15
+    },
+    {
+      "question_contains": "Engineering experience",
+      "type": "weighted",
+      "weight": 0.2
+    },
+    {
+      "question_contains": "CTC",
+      "type": "info",
+      "weight": 0.0
+    }
+  ]
+}

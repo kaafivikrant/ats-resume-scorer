@@ -1,0 +1,23 @@
+# Outputs
+ats_results.csv
+ats_results.json
+report*.html
+report*.md
+benchmark_results*.json
+eval_results*.json
+eval_extraction*.py
+
+# Resumes (PII)
+../resumes/
+*.pdf
+*.json
+!requirements.json
+!ats_weights.json
+!skill_taxonomy.json
+
+# Environments
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+.DS_Store

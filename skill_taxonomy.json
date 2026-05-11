@@ -1,0 +1,29 @@
+{
+  "skill_synonyms": {
+    "aws": ["amazon web services (aws)", "amazon web services", "amazon ec2", "amazon s3", "amazon sqs", "amazon sns", "amazon elasticache", "aws lambda"],
+    "gcp": ["google cloud platform (gcp)", "google cloud platform", "google cloud", "vertex ai", "veo", "google compute engine"],
+    "node.js": ["node.js", "nodejs", "node", "express", "express.js"],
+    "mongodb": ["mongodb", "mongo", "nosql"],
+    "redis": ["redis", "amazon elasticache"],
+    "docker": ["docker", "docker products", "containerization"],
+    "kubernetes": ["kubernetes", "k8s", "helm charts"],
+    "typescript": ["typescript", "ts"],
+    "javascript": ["javascript", "js", "es6+"],
+    "rest api": ["rest api", "rest apis", "restful webservices", "restful web services"],
+    "microservices": ["microservices", "microservice"],
+    "distributed systems": ["distributed systems", "distributed system"],
+    "machine learning": ["machine learning", "ml", "ai/ml"],
+    "artificial intelligence": ["artificial intelligence", "ai", "generative ai", "agentic ai development", "llm"],
+    "kafka": ["apache kafka", "kafka"],
+    "sql": ["sql", "mysql", "postgresql", "microsoft sql server"],
+    "ci/cd": ["ci/cd", "continuous integration and continuous delivery", "github actions", "gitlab ci", "jenkins"],
+    "react.js": ["react.js", "react", "reactjs"],
+    "next.js": ["next.js", "nextjs"],
+    "html": ["html", "html5"],
+    "css": ["css", "css3", "cascading style sheets (css)", "tailwind css"],
+    "go": ["go", "golang", "go (programming language)"],
+    "python": ["python", "python (programming language)"],
+    "java": ["java"],
+    "c++": ["c++"]
+  }
+}
